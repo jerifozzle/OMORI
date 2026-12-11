@@ -39,8 +39,9 @@ jobs:
           lfs: true
       - name: Check LFS files
         run: |
-          git lfs ls-files | head -n 10
-          head -c 200 index.html
+          git lfs ls-files | head -n 10 || true
+          ls -la | head -n 30
+          head -c 200 index.html || true
           # Upload entire repository
           path: '.'
       - name: Deploy to GitHub Pages
