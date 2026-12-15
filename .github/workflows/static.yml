@@ -38,6 +38,8 @@ jobs:
           git lfs ls-files | head -n 10 || true
           ls -la | head -n 30
           head -c 200 index.html || true
+      - name: Build mods index
+        run: node tools/update-mods-index.js
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
